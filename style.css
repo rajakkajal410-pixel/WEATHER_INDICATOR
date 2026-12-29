@@ -1,0 +1,606 @@
+/* =========================
+   GLOBAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(
+        135deg,
+        #080c20,
+        #151b3c,
+        #241b48
+    );
+
+    background-size: 200% 200%;
+
+    animation: gradientMove 12s ease infinite;
+
+    color: white;
+    min-height: 100vh;
+    padding: 30px 15px;
+    transition: background 0.5s;
+}
+
+/* =========================
+   BACKGROUND ANIMATION
+========================= */
+
+@keyframes gradientMove {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+}
+
+/* =========================
+   WEATHER THEMES
+========================= */
+
+body.clear {
+    background-image: linear-gradient(
+        135deg,
+        #102b50,
+        #51408a,
+        #101b39
+    );
+}
+
+body.cloudy {
+    background-image: linear-gradient(
+        135deg,
+        #26364d,
+        #465b75,
+        #18233b
+    );
+}
+
+body.rainy {
+    background-image: linear-gradient(
+        135deg,
+        #071b30,
+        #183e60,
+        #10152f
+    );
+}
+
+body.night {
+    background-image: linear-gradient(
+        135deg,
+        #030617,
+        #17113e,
+        #080b20
+    );
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+/* =========================
+   SEARCH BAR
+========================= */
+
+.search {
+    display: flex;
+    align-items: center;
+
+    background: #ffffff12;
+
+    border: 1px solid #ffffff30;
+
+    border-radius: 30px;
+
+    padding: 5px 10px;
+
+    backdrop-filter: blur(15px);
+}
+
+.search input {
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: white;
+
+    padding: 10px;
+
+    width: 210px;
+}
+
+.search input::placeholder {
+    color: #aaa;
+}
+
+.search button {
+    background: #8b5cf6;
+    color: white;
+
+    border: none;
+
+    padding: 10px 15px;
+
+    border-radius: 25px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.search button:hover {
+    background: #a78bfa;
+    transform: scale(1.05);
+}
+
+/* =========================
+   TOOLBAR
+========================= */
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.toolbar button {
+    padding: 12px 20px;
+
+    border: 1px solid #ffffff30;
+
+    background: #ffffff12;
+
+    color: white;
+
+    border-radius: 25px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.toolbar button:hover {
+    background: #8b5cf6;
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 20px #8b5cf655;
+}
+
+.toolbar button:active {
+    transform: scale(0.95);
+}
+
+/* =========================
+   STATUS MESSAGE
+========================= */
+
+#status {
+    color: #c4b5fd;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+#status:empty {
+    display: none;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #5b42aa,
+        #293c80
+    );
+
+    border-radius: 25px;
+
+    padding: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    min-height: 290px;
+
+    box-shadow: 0 15px 45px #0005;
+
+    overflow: hidden;
+
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    background: #ffffff10;
+
+    border-radius: 50%;
+
+    right: 10%;
+    top: -100px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.small {
+    letter-spacing: 3px;
+    font-size: 12px;
+    color: #ddd;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+#date {
+    color: #ddd;
+    font-size: 14px;
+}
+
+/* =========================
+   TEMPERATURE
+========================= */
+
+.temperature {
+    font-size: 85px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.temperature sup {
+    font-size: 35px;
+}
+
+.hero h2 {
+    font-size: 22px;
+    margin-top: 5px;
+}
+
+#feels {
+    color: #ddd;
+    margin-top: 8px;
+}
+
+/* =========================
+   WEATHER ICON
+========================= */
+
+.weather-icon {
+    font-size: 120px;
+
+    animation: float 3s ease-in-out infinite;
+
+    filter: drop-shadow(0 0 25px #fff7);
+
+    transition: transform 0.5s;
+}
+
+.weather-icon:hover {
+    transform: scale(1.2) rotate(12deg);
+}
+
+@keyframes float {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+}
+
+/* =========================
+   WEATHER DETAIL CARDS
+========================= */
+
+.details,
+.sun-section {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin: 25px 0;
+}
+
+.card,
+.panel {
+    background: #ffffff0c;
+
+    border: 1px solid #ffffff1b;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    backdrop-filter: blur(15px);
+
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+
+    background: #ffffff16;
+
+    border-color: #a78bfa66;
+
+    box-shadow: 0 10px 30px #0003;
+}
+
+.card span {
+    font-size: 28px;
+}
+
+.card p {
+    color: #b8bdd0;
+
+    font-size: 13px;
+
+    margin: 12px 0 5px;
+}
+
+.card h2 {
+    font-size: 21px;
+}
+
+/* =========================
+   FORECAST PANELS
+========================= */
+
+.panel {
+    margin: 25px 0;
+}
+
+.panel h2 {
+    margin-bottom: 25px;
+    font-size: 23px;
+}
+
+/* =========================
+   HOURLY FORECAST
+========================= */
+
+.hourly {
+    display: flex;
+
+    gap: 15px;
+
+    overflow-x: auto;
+
+    padding-bottom: 12px;
+}
+
+.hour {
+    min-width: 100px;
+
+    text-align: center;
+
+    background: #ffffff0d;
+
+    padding: 18px 10px;
+
+    border-radius: 15px;
+
+    transition: 0.3s;
+}
+
+.hour:hover {
+    background: #8b5cf633;
+
+    transform: translateY(-5px);
+}
+
+.hour span {
+    font-size: 27px;
+
+    display: block;
+
+    margin: 12px 0;
+}
+
+.hour p {
+    color: #bbb;
+    font-size: 13px;
+}
+
+.hour h3 {
+    font-size: 20px;
+}
+
+/* =========================
+   WEEKLY FORECAST
+========================= */
+
+.day {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr 1fr;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 15px 5px;
+
+    border-bottom: 1px solid #ffffff17;
+}
+
+.day:last-child {
+    border: none;
+}
+
+.day span {
+    font-size: 17px;
+}
+
+/* =========================
+   SUNRISE AND SUNSET
+========================= */
+
+.sun-section {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+
+    color: #999;
+
+    padding: 30px 0 10px;
+
+    font-size: 13px;
+}
+
+.footer-small {
+    margin-top: 8px;
+    color: #777;
+    font-size: 11px;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 18px 12px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .logo {
+        text-align: center;
+    }
+
+    .search input {
+        width: 100%;
+    }
+
+    .hero {
+        padding: 25px;
+        min-height: 240px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .temperature {
+        font-size: 65px;
+    }
+
+    .weather-icon {
+        font-size: 75px;
+    }
+
+    .details {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .card h2 {
+        font-size: 17px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .panel h2 {
+        font-size: 20px;
+    }
+
+    .day {
+        grid-template-columns: 0.8fr 1.3fr 1fr;
+        font-size: 12px;
+    }
+
+    .day span {
+        font-size: 13px;
+    }
+
+    .sun-section {
+        gap: 12px;
+    }
+
+    .toolbar {
+        justify-content: center;
+    }
+
+    .toolbar button {
+        padding: 10px 13px;
+        font-size: 12px;
+    }
+}

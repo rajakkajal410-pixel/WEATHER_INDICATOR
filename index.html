@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkyCast - Ultimate Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            ☁ Sky<span>Cast</span>
+        </div>
+
+        <form id="searchForm" class="search">
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Search your city..."
+                required
+            >
+
+            <button type="submit">🔍</button>
+        </form>
+    </header>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+
+        <button id="locationBtn">
+            📍 My Location
+        </button>
+
+        <button id="unitBtn">
+            °C / °F
+        </button>
+
+        <button id="refreshBtn">
+            ↻ Refresh
+        </button>
+
+    </div>
+
+    <!-- STATUS -->
+    <p id="status">Loading weather...</p>
+
+    <!-- DASHBOARD -->
+    <main id="dashboard" hidden>
+
+        <!-- CURRENT WEATHER -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="small">
+                    CURRENT WEATHER
+                </p>
+
+                <h1 id="city">Jabalpur</h1>
+
+                <p id="date">Today</p>
+
+                <div class="temperature">
+                    <span id="temp">--</span><sup>°</sup>
+                </div>
+
+                <h2 id="condition">
+                    Loading...
+                </h2>
+
+                <p id="feels">
+                    Feels like --°
+                </p>
+
+            </div>
+
+            <div class="weather-icon" id="weatherIcon">
+                ☀️
+            </div>
+
+        </section>
+
+        <!-- WEATHER DETAILS -->
+        <section class="details">
+
+            <div class="card">
+                <span>💧</span>
+                <p>Humidity</p>
+                <h2 id="humidity">--%</h2>
+            </div>
+
+            <div class="card">
+                <span>🌬️</span>
+                <p>Wind Speed</p>
+                <h2 id="wind">-- km/h</h2>
+            </div>
+
+            <div class="card">
+                <span>🌡️</span>
+                <p>Pressure</p>
+                <h2 id="pressure">-- hPa</h2>
+            </div>
+
+            <div class="card">
+                <span>☀️</span>
+                <p>UV Index</p>
+                <h2 id="uv">--</h2>
+            </div>
+
+        </section>
+
+        <!-- HOURLY FORECAST -->
+        <section class="panel">
+
+            <h2>
+                <span>⏰</span> Hourly Forecast
+            </h2>
+
+            <div class="hourly" id="hourly">
+
+            </div>
+
+        </section>
+
+        <!-- WEEKLY FORECAST -->
+        <section class="panel">
+
+            <h2>
+                <span>📅</span> 7-Day Forecast
+            </h2>
+
+            <div id="weekly">
+
+            </div>
+
+        </section>
+
+        <!-- SUNRISE & SUNSET -->
+        <section class="sun-section">
+
+            <div class="card">
+                <span>🌅</span>
+                <p>Sunrise</p>
+                <h2 id="sunrise">--</h2>
+            </div>
+
+            <div class="card">
+                <span>🌇</span>
+                <p>Sunset</p>
+                <h2 id="sunset">--</h2>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            Made with 💙 using HTML, CSS & JavaScript
+        </p>
+
+        <p class="footer-small">
+            SkyCast Weather Dashboard © 2026
+        </p>
+    </footer>
+
+</div>
+
+<script src="./main.js"></script>
+
+</body>
+</html>
